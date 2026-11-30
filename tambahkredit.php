@@ -10,15 +10,17 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tanggal      = $_POST['tanggal_kredit'] ?? '';
     $bayar_kredit = $_POST['bayar_kredit'] ?? '';
     $tenor        = $_POST['tenor'] ?? '';
-    $totalcicil   = $_POST['cicilan'] ?? ''; // Mengambil parameter dari Android 'cicilan'
+    $totalcicil   = $_POST['cicilan'] ?? '';
+    $path_ktp     = $_POST['path_ktp'] ?? $_POST['path_KTP'] ?? '';
+    $path_slip    = $_POST['path_slip'] ?? $_POST['path_Slip'] ?? '';
 
-    if ($kode_kredit && $ktp && $kode_laptop && $tanggal && $bayar_kredit && $tenor && $totalcicil) {
-        // Query disesuaikan dengan kolom asli di database (tanpa kode_paket)
-        $stmt = $conn->prepare("INSERT INTO kredit 
-         (kode_kredit, ktp, kode_laptop, tanggal_kredit, bayar_kredit, tenor, totalcicil) 
-         VALUES (?, ?, ?, ?, ?, ?, ?)");
+    if ($kode_kredit !== '' && $ktp !== '' && $kode_laptop !== '' && $tanggal !== '' && $bayar_kredit !== '' && $tenor !== '' && $totalcicil !== '') {
         
-        $stmt->bind_param("sssssii", $kode_kredit, $ktp, $kode_laptop, $tanggal, $bayar_kredit, $tenor, $totalcicil);
+        $stmt = $conn->prepare("INSERT INTO kredit 
+         (kode_kredit, ktp, kode_laptop, tanggal_kredit, bayar_kredit, tenor, totalcicil, path_KTP, path_Slip) 
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        
+        $stmt->bind_param("sssssiiss", $kode_kredit, $ktp, $kode_laptop, $tanggal, $bayar_kredit, $tenor, $totalcicil, $path_ktp, $path_slip);
         
         if ($stmt->execute()) {
             $response['success'] = true;
